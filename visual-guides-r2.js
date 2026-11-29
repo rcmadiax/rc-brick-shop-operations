@@ -1,0 +1,1243 @@
+window.RC_GUIDES = [
+  {
+    "slug": "profit-analyzer",
+    "title": "Profit Analyzer",
+    "desc": "Connect to eBay, review costs, compare performance and interpret the forecast.",
+    "count": 5,
+    "chapters": [
+      {
+        "title": "Daily review checklist",
+        "intro": "The Profit Analyzer is a read-only reporting tool. Use the installed desktop Management extension; the Operations Manual is only a reference.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Open Management",
+            "body": "Use the Chrome profile where the authorized extension is installed. Open RC BRICK SHOP Management and verify v1.0.69 in the header. Select Profit Analyzer."
+          },
+          {
+            "n": 2,
+            "title": "Check connection",
+            "body": "Open Connection settings. Enter the private connection key issued by the administrator, or use a saved key on a trusted workstation."
+          },
+          {
+            "n": 3,
+            "title": "Review cost assumptions",
+            "body": "Open Cost settings. Verify LEGO piece cost, packaging, postage fallback, external shipping, and any item-specific overrides before calculating profit."
+          },
+          {
+            "n": 4,
+            "title": "Run a manual sync",
+            "body": "Click Sync all periods once. Wait for all three reporting windows. Do not assume the annual period has finished when the 30-day cards appear."
+          },
+          {
+            "n": 5,
+            "title": "Check data quality",
+            "body": "Read period dates, quality labels and Last updated. If a report is incomplete or retained from an earlier sync, do not present it as current verified performance."
+          },
+          {
+            "n": 6,
+            "title": "Review and record",
+            "body": "Compare profit per pack, profit per piece, margin, order mix, shipping and projected annual profit. Record the date and assumptions alongside any figures."
+          }
+        ],
+        "expected": "30-, 90- and 365-day periods each show their own data quality, reporting dates and last update.",
+        "screens": [
+          {
+            "file": "screens/profit-start.webp",
+            "caption": "Connection controls before a live sync. No credentials entered.",
+            "numbers": [
+              2,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Connection & cost settings",
+        "intro": "These settings are local to the desktop Chrome extension, not the iPhone/iPad manual.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Private connection key",
+            "body": "Click Connection settings. Enter the authorized private key. This is not an eBay password. Expand Save connection key on this device (optional) and click Save / update key only if authorized. Forget saved key removes it from local storage."
+          },
+          {
+            "n": 2,
+            "title": "COGS / LEGO piece ($)",
+            "body": "COGS means cost of goods sold. The shipped default is $0.10 per regular LEGO piece; quantity comes from the QTY suffix unless a special rule or mapping applies."
+          },
+          {
+            "n": 3,
+            "title": "Packaging / order ($)",
+            "body": "Default $0.15. Enter the cost of packaging for each order, not the cost of each part or pack."
+          },
+          {
+            "n": 4,
+            "title": "Fallback postage / order ($)",
+            "body": "Default $6.00. This is the reserve used when postage cannot be matched, not an instruction to overwrite posted shipping costs."
+          },
+          {
+            "n": 5,
+            "title": "External shipping ($)",
+            "body": "Default $0. Enter only a verified additional shipping expense as required by the accounting procedure; confirm the reporting scope with the administrator and do not double-count posted labels."
+          },
+          {
+            "n": 6,
+            "title": "Apply changes",
+            "body": "Close Cost settings when done; click Sync all periods to recalculate. Local settings are saved during sync or when saving overrides."
+          }
+        ],
+        "expected": "Approved assumptions are visible and a subsequent sync uses them.",
+        "screens": [
+          {
+            "file": "screens/profit-key.webp",
+            "caption": "Connection settings expanded; key deliberately blank.",
+            "numbers": [
+              1
+            ]
+          },
+          {
+            "file": "screens/profit-costs.webp",
+            "caption": "Default cost fields. Review approved values before synchronization.",
+            "numbers": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "note": {
+          "title": "Protect the connection key",
+          "body": "Saved keys are stored in Chrome local storage, not encrypted or synced. Never put a key in a hosted guide, screenshot, GitHub repository or shared workstation."
+        }
+      },
+      {
+        "title": "Specialty items & overrides",
+        "intro": "A listing pack is one purchasable eBay listing unit. A pack may contain multiple physical pieces. An eBay item ID is the listing number, not the LEGO part number.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Open specialty settings",
+            "body": "Click Cost settings, then expand Specialty COGS and item-ID overrides. Review the standard rules: minifigure or SKU CUSTOM $0.50 per listing unit; sticker sheet $0.10; ordinary parts use the piece cost."
+          },
+          {
+            "n": 2,
+            "title": "Set a physical-piece override",
+            "body": "In Physical pieces per listing pack, enter one item_id,pieces pair per line, for example 123456789012,5. Use the actual eBay item ID and a positive whole-number physical count. Click Save piece counts."
+          },
+          {
+            "n": 3,
+            "title": "Set a fixed cost override",
+            "body": "In Custom fixed COGS per listing pack, enter one item_id,cost pair per line, for example 123456789012,0.75. Use a nonnegative dollar cost for one entire listing pack. Click Save unit costs; this takes priority over standard cost rules."
+          },
+          {
+            "n": 4,
+            "title": "Update CUSTOM item index",
+            "body": "Download a current eBay Active Listings CSV. Choose it using Update SKU CUSTOM list from eBay Active Listings CSV. The file must include recognized listing IDs and custom labels/SKUs. A CSV over 8 MB, no CUSTOM matches, or invalid input is rejected; the prior index remains."
+          },
+          {
+            "n": 5,
+            "title": "Correct or remove overrides",
+            "body": "Edit or remove the corresponding lines, click the appropriate Save button and check the count. Sync again to apply the changes. Keep a controlled record of approved overrides."
+          }
+        ],
+        "expected": "Saved override counts match approved records; example IDs were not entered in production.",
+        "screens": [
+          {
+            "file": "screens/profit-overrides.webp",
+            "caption": "Specialty settings expanded. Empty override fields, no production item IDs.",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "note": {
+          "title": "Examples only",
+          "body": "The item number in this guide is fictitious. Do not add example overrides to production."
+        }
+      },
+      {
+        "title": "Sync & read the scorecards",
+        "intro": "Sync all periods retrieves 30-, 90- and 365-day scorecards. The tool does not poll in the background or automatically sync on navigation.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Start and monitor",
+            "body": "Click Sync all periods. The 30-day report is direct; longer periods use sequential historical windows (up to 14 days each, with adaptive splitting for overload). Keep the extension open and wait."
+          },
+          {
+            "n": 2,
+            "title": "Verify period status",
+            "body": "Check the start/end dates, paid-order count, Complete / Incomplete provisional label and Last updated. A successful 30-day result does not establish that 90 or 365 days succeeded."
+          },
+          {
+            "n": 3,
+            "title": "Profit per pack and per piece",
+            "body": "Profit per pack is profit divided by sold eBay listing units; profit per piece is divided by the calculated physical-item count. These are different denominators."
+          },
+          {
+            "n": 4,
+            "title": "Margin, packs and pieces",
+            "body": "Margin measures profit relative to revenue. Packs sold counts listing units; pieces sold applies QTY/specialty/override rules. Check anomalous counts before making decisions."
+          },
+          {
+            "n": 5,
+            "title": "Order economics",
+            "body": "Orders by size compares single-unit and multi-unit shares; Margins by size compares the two groups. Avg profit / order and Avg shipping / order are useful per-order measures."
+          },
+          {
+            "n": 6,
+            "title": "Trend indicators",
+            "body": "30- and 90-day arrows compare with the completed 365-day baseline only after the current required periods complete. Sold volume uses per-day comparisons. Higher shipping and single-unit share are treated as unfavorable; hover over an indicator for details."
+          }
+        ],
+        "expected": "All required periods are complete, with dates and metrics reviewed.",
+        "screens": [
+          {
+            "file": "screens/profit-scorecards.webp",
+            "caption": "Actual scorecard layout exposed for orientation; no sync or real results. Dashes are not successful reports.",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "note": {
+          "title": "Interpret carefully",
+          "body": "Posted postage is allocated by order count and unlinked expenses by revenue for order-size margins. Order and fee posting dates may differ. Figures are provisional, not audited accounts."
+        }
+      },
+      {
+        "title": "Forecast & problem recovery",
+        "intro": "The 12-Month Forecast is a run-rate scenario from the latest complete 30-day data, not a promise of future sales.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Review forecast dates",
+            "body": "After a valid 30-day sync, the projection begins the day after the report ends and extends through the day before the next calendar anniversary. It scales unrounded 30-day totals by forecast days divided by 30."
+          },
+          {
+            "n": 2,
+            "title": "Interpret the forecast",
+            "body": "Read annual profit, average monthly profit (annual profit / 12), annual revenue, annual orders, packs, pieces, shipping and projected margin. No growth, inflation, additional overhead model or owner income tax adjustment is added."
+          },
+          {
+            "n": 3,
+            "title": "Check stale or unavailable results",
+            "body": "If 30-day sync fails, a previous projection may remain with a stale label. Missing or invalid inputs do not produce a verified projection. Do not rely on stale values."
+          },
+          {
+            "n": 4,
+            "title": "Connection or authorization failure",
+            "body": "Reopen Connection settings, verify the correct private key and ask the administrator to verify Worker and eBay authorization. Do not share keys or repeatedly retry an access-denied request."
+          },
+          {
+            "n": 5,
+            "title": "Historical window failure",
+            "body": "Record the failed period, date range and displayed reason. The tool automatically splits overload windows; incomplete historical data is not accepted as a complete combined report. Ask an administrator to investigate missing fees, shipping, pagination or other diagnostics."
+          },
+          {
+            "n": 6,
+            "title": "Finish and protect records",
+            "body": "Record the reporting dates and settings, close the extension when finished, and redact any order IDs before sharing diagnostic screenshots. A manual resync is required after correcting the problem."
+          }
+        ],
+        "expected": "A valid projection is based on a current completed 30-day report.",
+        "screens": [
+          {
+            "file": "screens/profit-forecast.webp",
+            "caption": "Actual forecast panel before data is loaded. A live 30-day sync is required for a projection.",
+            "numbers": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "prereq": "Authorized desktop Chrome profile, installed Management v1.0.69, administrator-issued private connection key, approved cost assumptions."
+  },
+  {
+    "slug": "listing-builder",
+    "title": "Listing Builder",
+    "desc": "Create new eBay drafts, manage photographs, and recycle complete storage bins safely.",
+    "count": 11,
+    "chapters": [
+      {
+        "title": "Workflow & access",
+        "intro": "Listing Builder has two tabs: New Listings and Recycle Listings. A draft is an unpublished eBay record; ending an active original listing is a separate irreversible action.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Open the correct version",
+            "body": "Open the installed Management extension in the approved desktop Chrome profile. Verify v1.0.69. Select Listing Builder and choose New Listings for new inventory or Recycle Listings for eligible bins."
+          },
+          {
+            "n": 2,
+            "title": "Prepare source files",
+            "body": "For new stock, save a BrickStore BSX inventory file and the matching item photographs. For recycling, export a current eBay Active Listings CSV and retain an untouched copy."
+          },
+          {
+            "n": 3,
+            "title": "Back up the current project",
+            "body": "In New Listings, click Export project + photos before replacing, clearing, or migrating a batch. Confirm the downloaded ZIP exists in the approved folder."
+          },
+          {
+            "n": 4,
+            "title": "Prepare, review and send drafts",
+            "body": "Import the BSX, verify identity, quantities, price, SKU and photographs, then use Send to eBay Drafts. Inspect eBay processing and Seller Hub Drafts before proceeding."
+          },
+          {
+            "n": 5,
+            "title": "Recycling is separate",
+            "body": "Use only complete eligible bins. Verify the BSX in BrickStore, reconcile photos and physical inventory, create and inspect replacement drafts, then follow the separate original-listing review process."
+          },
+          {
+            "n": 6,
+            "title": "Finish in Seller Hub",
+            "body": "Confirm all required eBay fields, policies, photos and quantities. Publishing is not performed by this Management build; authorized staff complete it separately under the store procedure."
+          }
+        ],
+        "expected": "Source files are available, the correct workflow is open, and existing work is backed up.",
+        "screens": [
+          {
+            "file": "screens/listing-start.webp",
+            "caption": "New Listings toolbar, with no connected store or saved project.",
+            "numbers": [
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "note": {
+          "title": "Avoid duplicate inventory",
+          "body": "Do not publish replacement listings while the same stock remains available in original listings unless an approved inventory-control procedure explicitly permits it."
+        }
+      },
+      {
+        "title": "Import BSX & set listing defaults",
+        "intro": "BSX is BrickStore’s inventory XML format. Work from the verified file, not a marketplace CSV or a project backup.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Open New Listings",
+            "body": "Click New Listings, then Open BSX. Select the actual .bsx file. If asked to replace the current project, cancel until a verified project backup exists."
+          },
+          {
+            "n": 2,
+            "title": "Check item identity and counts",
+            "body": "Each BSX Item has an ItemID, color, Qty, Bulk, Price and Remarks. Bulk is physical pieces in one pack; available whole packs = floor(Qty / Bulk). SKU is Remarks (storage location). Check remainder stock separately."
+          },
+          {
+            "n": 3,
+            "title": "Open Listing defaults",
+            "body": "Review base price, eBay category ID, optional store category ID, condition and description. Save defaults when approved. New and Used map to condition IDs 1000 and 3000."
+          },
+          {
+            "n": 4,
+            "title": "Check imported formula price",
+            "body": "The v1.0.69 default is $8.95 + ROUNDUP(Bulk × (BSX piece price + $0.01), 0). For example Bulk 5 at $0.10 each yields $9.95. Check category and cost assumptions; defaults are not approval to publish."
+          },
+          {
+            "n": 5,
+            "title": "Recalculate only when appropriate",
+            "body": "Click Recalculate BSX prices for eligible unreviewed formula prices after changing defaults. Manual row prices and locked draft attempts are not intended to be overwritten."
+          },
+          {
+            "n": 6,
+            "title": "Verify every row",
+            "body": "Check part number, color, item type, pack quantity, price and SKU against the source and physical stock. If source identities or quantities are incorrect, correct BrickStore and reimport after backing up."
+          }
+        ],
+        "expected": "Every imported row agrees with the approved BSX; any discrepancies are resolved upstream.",
+        "screens": [
+          {
+            "file": "screens/listing-import.webp",
+            "caption": "Original Listing Studio rendering two fictional BSX rows using its own parser and price formula. Storage and marketplace calls are not exercised.",
+            "numbers": [
+              1,
+              2,
+              3,
+              5,
+              6
+            ]
+          },
+          {
+            "file": "screens/listing-defaults.webp",
+            "caption": "Listing defaults dialog. Values shown are the module defaults; review them before any real work.",
+            "numbers": [
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Titles, prices & row navigation",
+        "intro": "The row workspace separates editable text from fixed title components to preserve identity.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Edit the description",
+            "body": "For standard titles edit only the Description (column B concept). Prefix, part number and QTY suffix remain fixed. Nonstandard titles remain editable in full. Keep the full title at or under 80 characters."
+          },
+          {
+            "n": 2,
+            "title": "Check sticker titles",
+            "body": "Sticker sheets are recognized by category/type/name or supported item-number patterns. The generated format is LEGO Stickers - Sheet for Set [set number][, Sheet N] - No [part number] - QTY [pack size]. Verify actual sheet and set; no invented qualifiers."
+          },
+          {
+            "n": 3,
+            "title": "Navigate quickly",
+            "body": "Press Enter to advance to the next included listing description; Shift+Enter goes back. A filter may reset to show a previously hidden next row."
+          },
+          {
+            "n": 4,
+            "title": "Edit price",
+            "body": "Enter the approved price directly in the price field; there is no separate price-confirmation button. Verify the number after editing."
+          },
+          {
+            "n": 5,
+            "title": "Use search and filters",
+            "body": "Use the search box and All listings, Needs attention, Title over 80, Missing photo, or Prepared for review filters. Use the row’s three-dot menu to skip or restore a listing. A skipped row is excluded from preparation."
+          },
+          {
+            "n": 6,
+            "title": "Review readiness",
+            "body": "Prepared requires an included row, nonempty title at most 80 characters, positive price and quantity, SKU, and at least one photo. TEST_ONLY projects cannot be eligible for eBay. A prepared row still needs human identity and policy review."
+          }
+        ],
+        "expected": "Included rows have valid titles, prices, quantities and SKU; only prepared rows may progress.",
+        "screens": [
+          {
+            "file": "screens/listing-edit.webp",
+            "caption": "Actual editable description, price, SKU and pack fields on a fictional BSX project; no listings sent.",
+            "numbers": [
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Photos & project storage",
+        "intro": "Use original product images approved for the actual part, color, condition and pack quantity.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Add photographs",
+            "body": "Click Add photos or drag supported JPG, PNG, WEBP or HEIC files into the gallery. HEIC support depends on the browser’s ability to decode it; convert an unreadable file to JPG/PNG."
+          },
+          {
+            "n": 2,
+            "title": "Assign photos",
+            "body": "Drag a gallery image onto the correct listing photo area, or click an image and then the listing photo box. You can also drop files directly from Finder onto a row. Verify each thumbnail and main photo."
+          },
+          {
+            "n": 3,
+            "title": "Find and correct assignments",
+            "body": "Use All photos, Unassigned photos and Assigned photos to inspect the gallery. Remove an incorrect assignment from the row, then assign the right image. Check that no unrelated images are attached."
+          },
+          {
+            "n": 4,
+            "title": "Save locally",
+            "body": "Click Save locally and confirm the save status. Work and photos are stored in IndexedDB in this Chrome profile; switching profiles or clearing browser data can lose them."
+          },
+          {
+            "n": 5,
+            "title": "Export and restore",
+            "body": "Click Export project + photos to download a portable .rcbsx.zip containing the project and original photos. To restore, click Import saved project, choose the archive (legacy supported JSON also works), review the replace confirmation and verify photos/rows."
+          },
+          {
+            "n": 6,
+            "title": "Clear only after backup",
+            "body": "Clear Project permanently removes the local project, images, assignments and recycling state after confirmation. It does not delete downloaded backups or forget the saved Worker connection."
+          }
+        ],
+        "expected": "Every listing has the correct assigned photos and a verified project backup exists.",
+        "screens": [
+          {
+            "file": "screens/listing-photos.webp",
+            "caption": "Actual row photo targets and gallery; no product photos are included in the training project.",
+            "numbers": [
+              1,
+              2,
+              4,
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "title": "eBay connection & draft setup",
+        "intro": "Only authorized staff should send drafts. A successful API response is not proof that eBay has created or correctly populated a draft.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Open the uploader",
+            "body": "Click Send to eBay Drafts. Expand eBay connection & saved credentials. Enter the approved Worker HTTPS URL and private key. Click Test connection and confirm OAuth readiness."
+          },
+          {
+            "n": 2,
+            "title": "Remember or forget credentials",
+            "body": "Remember Worker URL + private key on this computer is optional. URL is saved automatically; keys are local, unencrypted and excluded from project backups. Forget connection removes saved connection details as implemented. Use a protected profile."
+          },
+          {
+            "n": 3,
+            "title": "Check listing settings",
+            "body": "Verify Category ID, Condition and Description in Upload eBay drafts. The single-draft section also shows Brand LEGO, Payment policy eBay Payments and Shipping policy Free Shipping. Treat these as desired values, not verified marketplace policy assignments."
+          },
+          {
+            "n": 4,
+            "title": "Pilot a draft",
+            "body": "In Single-listing draft test, use Refresh eligible listings, choose one ready listing and check its item details and assigned images. Click Send ONE listing + ALL photos to eBay Drafts and confirm the prompt."
+          },
+          {
+            "n": 5,
+            "title": "Verify the asynchronous result",
+            "body": "Click Check task status, then Download task report when available. Check Seller Hub Drafts for the exact item title, SKU, price, quantity, images, condition and specifics. Set/verify payment and shipping policies there."
+          },
+          {
+            "n": 6,
+            "title": "Decide whether to continue",
+            "body": "Only proceed with the rest when the pilot is correct. FX_DRAFT is experimental/undocumented; a failed or uncertain result must be reconciled, never blindly resent."
+          }
+        ],
+        "expected": "One pilot draft is verified in Seller Hub before further submission.",
+        "screens": [
+          {
+            "file": "screens/listing-connection.webp",
+            "caption": "Draft uploader connection fields; no URL or credentials entered and no network requests allowed.",
+            "numbers": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Batch drafts & result tracking",
+        "intro": "The batch uploader creates unpublished drafts only. It uses up to two parallel photo uploads and sequential draft-only feeds (up to ten listings per feed).",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Select rows",
+            "body": "In Upload eBay drafts use Select all, Select first 3, individual selections or Clear. Inspect selection count and ready rows. Review the category, condition and description."
+          },
+          {
+            "n": 2,
+            "title": "Authorize the batch",
+            "body": "Click Send selected listings + photos. Read the confirmation with number of drafts, photos and feed tasks. Confirm only if correct. Keep Listing Builder open during submission."
+          },
+          {
+            "n": 3,
+            "title": "Monitor sending",
+            "body": "Review progress and batch history. Stop after current feed prevents additional feed submissions after the current one; it cannot undo drafts or cancel an already submitted feed."
+          },
+          {
+            "n": 4,
+            "title": "Review eBay processing",
+            "body": "In Batch history & eBay results choose the Recorded batch, click Check eBay processing and Download & analyze report. Reconcile successful, failed and pending results with Seller Hub."
+          },
+          {
+            "n": 5,
+            "title": "Verify every draft",
+            "body": "Check each draft externally for correct quantity, SKU, photos, title, price, category and required item specifics. eBay may ignore desired payment/shipping policy fields; apply the actual policies in Seller Hub."
+          },
+          {
+            "n": 6,
+            "title": "Preserve submission records",
+            "body": "Submitted rows are locked to protect against duplicate drafts. Save the project and export a backup including photos and recorded attempts. Do not clear a project to bypass a lock."
+          }
+        ],
+        "expected": "Each attempted draft is reconciled against Seller Hub and locks are retained.",
+        "screens": [
+          {
+            "file": "screens/listing-batch.webp",
+            "caption": "Draft uploader controls with no eligible photographed items; no upload attempted.",
+            "numbers": [
+              1,
+              2
+            ]
+          }
+        ],
+        "note": {
+          "title": "No automatic retries",
+          "body": "If the browser closes or the Worker times out, inspect task history and Seller Hub before another submission. A request may have succeeded even when a response was lost."
+        }
+      },
+      {
+        "title": "Draft recovery & manual fallback",
+        "intro": "Use these controls only after reconciling the original attempt. They are not a shortcut around the duplicate-prevention safeguards.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Find failed feed",
+            "body": "Expand Recover ONLY a failed eBay feed. Click Find failed eBay feed and choose the recorded feed to inspect. Click Inspect ONLY selected feed. Review all its item IDs and state."
+          },
+          {
+            "n": 2,
+            "title": "Verify absence in Seller Hub",
+            "body": "Check that NONE of that feed’s drafts remain. If any exist, stop and reconcile with the administrator. Never release a successful or uncertain feed; do not delete drafts merely to clear a lock without approval."
+          },
+          {
+            "n": 3,
+            "title": "Release only that feed",
+            "body": "After verified absence, type DELETED exactly and click Release ONLY inspected failed feed (no eBay changes). Confirm the prompt. Other feed locks remain. Reprepare and resend only with approval."
+          },
+          {
+            "n": 4,
+            "title": "Diagnostic photo test",
+            "body": "Under Advanced tools, select one JPG, PNG or WEBP (10 MB maximum), click Upload ONE test photo to eBay and approve the prompt and any host permission. This uploads an image only, not a draft."
+          },
+          {
+            "n": 5,
+            "title": "Single-row CSV fallback",
+            "body": "Choose the ready listing in the single-draft section. Upload THIS listing’s main photo to eBay to obtain a hosted image URL; verify it. Alternatively choose Export without a photo if adding it manually later."
+          },
+          {
+            "n": 6,
+            "title": "Export and verify",
+            "body": "Click Download ONE Seller Hub draft CSV and confirm. Review the CSV before using Seller Hub Reports > Uploads. Add remaining photos and policies manually. Check draft task result / Download eBay error report for recorded diagnostic tasks if available; do not assume CSV generation created a draft."
+          }
+        ],
+        "expected": "The exact failed feed has been reconciled; no duplicate or uncertain submissions remain.",
+        "screens": [
+          {
+            "file": "screens/listing-recovery.webp",
+            "caption": "Existing failed-feed recovery controls. No feed selected or unlocked.",
+            "numbers": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Recycle: identify complete bins",
+        "intro": "A storage bin is eligible when its oldest active eBay listing is at least 365 days old. Include all active listings in that bin, even newer ones.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Import active inventory",
+            "body": "Open Recycle Listings. In Import eBay Active Listings CSV, select the current original report. Review any import errors, missing SKUs or unrecognized item identities before using it."
+          },
+          {
+            "n": 2,
+            "title": "Review eligibility",
+            "body": "Use All bins • oldest first, Eligible now • 365+ days, or Within 90 days of eligibility. Check counts and dates. Select only complete bins; use Select all eligible if authorized or Clear selection to reset."
+          },
+          {
+            "n": 3,
+            "title": "Preview selected listings",
+            "body": "Check Bin, Color, Part #, Description, eBay units, Bulk, Color ID and Oldest listing. Physical BSX quantity = available eBay units × pieces per pack. Investigate discrepancies or missing colors."
+          },
+          {
+            "n": 4,
+            "title": "Generate verification file",
+            "body": "Click Download verification BSX for the selected complete bins. Save the file and its provenance. This step does not change active eBay listings or automatically download images."
+          },
+          {
+            "n": 5,
+            "title": "Test mode only",
+            "body": "For a local rehearsal with a younger bin, enable Test Mode and choose Select one test bin. Export the TEST_ONLY_ BSX. Test projects permit read-only review, never sending drafts or ending originals. Turn Test Mode off for genuine eligible bins."
+          },
+          {
+            "n": 6,
+            "title": "Reconcile current stock",
+            "body": "Count physical inventory and review sales since the Active Listings report was downloaded. Stop if a report is stale, a bin is incomplete or quantities cannot be explained."
+          }
+        ],
+        "expected": "Only complete bins with approved eligibility and reconciled stock are selected.",
+        "screens": [
+          {
+            "file": "screens/recycle-import.webp",
+            "caption": "Original recycle module after loading a fictional active-listings report. TRAIN01 includes both an old listing and a newer listing; TRAIN02 is younger.",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Recycle: retrieve photos & verify BSX",
+        "intro": "The photo retrieval pilot is read-only and limited to one complete bin at a time.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Select one complete bin",
+            "body": "In Recycle Listings, select exactly one bin. The photo pilot limit is 40 listings / 120 photos. A younger bin needs Test Mode. Keep the original listing report and verification BSX together."
+          },
+          {
+            "n": 2,
+            "title": "Connect to eBay",
+            "body": "Review the Worker HTTPS URL and private connection key (may be prefilled if saved in New Listings). Enter authorized credentials. Use Remember only on trusted Chrome; Forget connection removes saved access."
+          },
+          {
+            "n": 3,
+            "title": "Retrieve photos",
+            "body": "Click Retrieve photos for selected bin. Wait for retrieval and local staging. This is read-only: no drafts are created and active listings are untouched. Review Photos needing manual review."
+          },
+          {
+            "n": 4,
+            "title": "Review in BrickStore",
+            "body": "Open the verification BSX in BrickStore. Verify part IDs, colors, condition, quantities, pack sizes, SKU and prices against original listings and physical counts. Save the corrected BSX."
+          },
+          {
+            "n": 5,
+            "title": "Return to New Listings",
+            "body": "Click Open New Listings to import verified BSX, then Open BSX and choose the verified file. Review any proposed unique photo matches from the selected bin and accept only when correct."
+          },
+          {
+            "n": 6,
+            "title": "Resolve photo and source discrepancies",
+            "body": "Ambiguous or missing matches remain unassigned; inspect and attach correct images manually. Maintain the source-to-draft linkage. Do not send TEST_ONLY projects; real eligible projects follow the normal draft workflow."
+          }
+        ],
+        "expected": "The verified BSX and matching photos are reviewed; no original listing was changed.",
+        "screens": [
+          {
+            "file": "screens/recycle-photos.webp",
+            "caption": "Existing photo staging and BSX handoff controls; credentials blank, no photos retrieved.",
+            "numbers": [
+              2,
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Recycle: review original listings",
+        "intro": "Ending originals changes live inventory availability. The tool never automatically ends originals or publishes replacement drafts.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Audit the replacement batch",
+            "body": "In New Listings expand Recycling replacement checklist. Download source-to-draft checklist CSV and retain it. Use Check original IDs against current Active Listings CSV to reconcile the source identities."
+          },
+          {
+            "n": 2,
+            "title": "Check replacement drafts first",
+            "body": "In Seller Hub, verify every replacement draft, assigned photos and required business policies. Confirm the current inventory and sales since BSX preparation; resolve mismatches before attempting any end action."
+          },
+          {
+            "n": 3,
+            "title": "Run live original verification",
+            "body": "Expand Review and end original eBay listings. Click Verify all originals (up to 40 at once) or select rows and Verify selected. Select all and Clear adjust selection. Read-only verification checks current seller, title, SKU, status and quantity."
+          },
+          {
+            "n": 4,
+            "title": "Read results and select carefully",
+            "body": "Check available/selected/checked/blocked counts. Do not select an unresolved, already-ended or uncertain row. Reduce selection if beyond the pilot limit. TEST_ONLY can verify but cannot end originals."
+          },
+          {
+            "n": 5,
+            "title": "Authorize the selected batch",
+            "body": "Check both acknowledgments only after real draft and inventory checks. Type the exact displayed END [BIN] [COUNT] phrase (actual bin and selected count). Click End selected originals on eBay; read and confirm the final irreversible action prompt."
+          },
+          {
+            "n": 6,
+            "title": "Reconcile every end",
+            "body": "The tool re-verifies each original before a sequential end request, stops at the first unconfirmed result, and preserves confirmed successes. Verify outcomes in Seller Hub and record them. Earlier successful ends cannot be undone by canceling the remainder."
+          }
+        ],
+        "expected": "Every end result is reconciled in Seller Hub before replacement stock is published.",
+        "screens": [
+          {
+            "file": "screens/listing-end-batch.webp",
+            "caption": "Original review and confirmation controls exposed for training only. No original listing is linked or verified; End remains disabled.",
+            "numbers": [
+              1,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "note": {
+          "title": "Irreversible action",
+          "body": "Do not retry an uncertain end. Consult Seller Hub and the administrator’s Worker audit before any further action. Do not publish replacement stock until approved reconciliation is complete."
+        }
+      },
+      {
+        "title": "Recycle: individual fallback & closeout",
+        "intro": "Use individual fallback only for a genuine eligible project when the batch approach is not appropriate.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Select an original",
+            "body": "Expand End ONE original eBay listing — individual fallback. Choose the actual original item, not a replacement draft. Click Check current eBay status and review the verified details."
+          },
+          {
+            "n": 2,
+            "title": "Confirm inventory and draft",
+            "body": "Inspect the replacement draft in Seller Hub, including policies, and verify physical stock and any recent sales. Tick the two acknowledgments only when both are true."
+          },
+          {
+            "n": 3,
+            "title": "Authorize exactly one end",
+            "body": "Type END followed by the displayed item number. Click End this ONE original listing on eBay and review the final confirmation. TEST_ONLY projects cannot perform this action."
+          },
+          {
+            "n": 4,
+            "title": "Handle uncertainty",
+            "body": "If an end fails or times out, stop. Check the original’s actual Seller Hub status and ask the administrator to inspect audit records. Never repeat a batch that partially succeeded without reconciliation."
+          },
+          {
+            "n": 5,
+            "title": "Finish the recycling record",
+            "body": "Retain original CSV, verified BSX, source-to-draft checklist, reports and project backup. Confirm the actual old listings are inactive, replacement quantities are correct, and obtain approval before publishing in Seller Hub."
+          },
+          {
+            "n": 6,
+            "title": "Prepare the next project",
+            "body": "Export project + photos after recording final status. Only then use Clear Project or import the next batch. If Help is needed, open the built-in Help dialog and close it with Got it."
+          }
+        ],
+        "expected": "The original-listing audit and project backup are retained before clearing the project.",
+        "screens": [
+          {
+            "file": "screens/listing-end-single.webp",
+            "caption": "Original individual fallback controls exposed for training. No original selected or checked; End remains disabled.",
+            "numbers": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "prereq": "Authorized desktop Chrome profile, installed Management v1.0.69, BrickStore, approved BSX and original photos (or current eBay Active Listings report for recycling), Worker connection and Seller Hub access."
+  },
+  {
+    "slug": "bl-bo-label-creator",
+    "title": "BL/BO Label Creator",
+    "desc": "Create matching 3 × 2 inch order-identification labels for Brick Owl and BrickLink.",
+    "count": 4,
+    "chapters": [
+      {
+        "title": "Prepare the daily order batch",
+        "intro": "These are order-identification labels for picking and packing, NOT postage labels. The printed label has a letter, order number and lot/piece totals. It does not include a buyer address.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Gather reports",
+            "body": "Export the current paid orders and item-level details for the fulfillment batch. For Brick Owl, you need both the Orders CSV and Order Items CSV. For BrickLink, use the order CSV with order headers and item rows, not a summary alone."
+          },
+          {
+            "n": 2,
+            "title": "Use the same daily ZIP",
+            "body": "Keep the identical source ZIP used in Order Picker v0.9.8. It may include the two BO reports, one BL report, and optional eBay report (1–4 recognized CSV files per ZIP). eBay orders do not receive labels."
+          },
+          {
+            "n": 3,
+            "title": "Check report scope",
+            "body": "Confirm the reports cover the same orders, dates and intended fulfillment batch. Exclude canceled/refunded orders through the approved marketplace procedure. Do not manually alter order totals to force an import."
+          },
+          {
+            "n": 4,
+            "title": "Open the correct tool",
+            "body": "On desktop Chrome open Management v1.0.69 and select BL/BO Label Creator. The module title is BL/BO Order Label Creator."
+          },
+          {
+            "n": 5,
+            "title": "Import daily orders",
+            "body": "Drag the ZIP into the drop area or click Choose files and select it. Alternatively select both Brick Owl CSVs, the BrickLink CSV, or all three. BrickLink alone is valid; either Brick Owl file alone is not."
+          },
+          {
+            "n": 6,
+            "title": "Wait for validation",
+            "body": "The tool identifies report types by their headers, checks counts and bin remarks, then renders the labels. It processes locally in the browser; no marketplace calls or shipping purchases occur."
+          }
+        ],
+        "expected": "The import validates; the preview shows all orders in the identical Picker batch.",
+        "screens": [
+          {
+            "file": "screens/orders-import.webp",
+            "caption": "Empty import screen before any batch is loaded.",
+            "numbers": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Review letters & label preview",
+        "intro": "Keep the exact same batch in Order Picker and Label Creator; changing its contents can change the assigned letters.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Understand ordering",
+            "body": "Brick Owl orders are first, sorted by Iso Order Time from oldest to newest; order ID breaks ties. BrickLink follows, sorted by Order Date (M/D/YYYY); original report order breaks ties."
+          },
+          {
+            "n": 2,
+            "title": "Check letter assignment",
+            "body": "Letters run A through Z, then AA, AB and so on. For example, if two BO and one BL orders are present, the BO orders are A/B and BL is C. Letters are unique within that exact batch, not permanent order IDs."
+          },
+          {
+            "n": 3,
+            "title": "Read the preview",
+            "body": "Each 3 × 2 preview contains the large letter on the left, numeric order ID on the upper right and Lots / Pieces at bottom right. Marketplace is indicated in the preview caption, not on the printed label."
+          },
+          {
+            "n": 4,
+            "title": "Reconcile summary",
+            "body": "Compare the number of labels, aggregate lots and pieces, and individual order IDs against both marketplaces and Order Picker. Lots are line/group counts; pieces are physical ordered quantities."
+          },
+          {
+            "n": 5,
+            "title": "Handle mismatches",
+            "body": "If a letter or count differs, do not print or pick. Verify matching source batch and Picker v0.9.8. Correct source exports and reimport the complete batch."
+          },
+          {
+            "n": 6,
+            "title": "Clear or replace",
+            "body": "Click Clear to remove the preview and current in-memory batch. Import a new batch only after saving the current PDF and completing reconciliation."
+          }
+        ],
+        "expected": "Each order ID, lot count, piece count and letter agrees with the source batch.",
+        "screens": [
+          {
+            "file": "screens/orders-preview.webp",
+            "caption": "Actual labels produced by importing three fictional orders: BO A/B, BL C. No customer information.",
+            "numbers": [
+              2,
+              3,
+              4,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Download, print & use labels",
+        "intro": "Print order-identification labels on 3 × 2 inch stock. These do not pay for postage, submit tracking or mark shipments shipped.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Download PDF",
+            "body": "Click Download PDF after successful review. Find the downloaded file in Chrome Downloads or Finder. Save it with the original batch in the approved fulfillment folder."
+          },
+          {
+            "n": 2,
+            "title": "Open the PDF",
+            "body": "Use a PDF viewer and check that page count equals order count. Each page is exactly 216 × 144 points (3 × 2 inches), borderless, one label per order."
+          },
+          {
+            "n": 3,
+            "title": "Configure the printer",
+            "body": "Select the printer loaded with 3 × 2 inch labels. Choose paper size 3 × 2 inches and Actual Size / 100%. Disable Fit, shrink to printable area, headers or margins if offered. Verify orientation in preview."
+          },
+          {
+            "n": 4,
+            "title": "Print one test page",
+            "body": "Print a single page and inspect the letter, order ID and lot/piece text for clipping, alignment and readability. Adjust printer media settings, not the PDF scale."
+          },
+          {
+            "n": 5,
+            "title": "Print and match the batch",
+            "body": "Print remaining pages. Match each label to the correct picking container/order using both letter and ID; compare marketplace caption or order data where required. Do not confuse these with 4 × 6 shipping labels."
+          },
+          {
+            "n": 6,
+            "title": "Reprint safely",
+            "body": "If a label is damaged, reprint only the matching page from the original PDF. Avoid reimporting a changed batch and using old letters; destroy incorrect or duplicate identification labels."
+          }
+        ],
+        "expected": "One legible 3 × 2 inch identification label per order is printed and matched.",
+        "screens": [
+          {
+            "file": "screens/orders-download.webp",
+            "caption": "Download after reconciliation. One generated label per order.",
+            "numbers": [
+              1,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "title": "File errors & troubleshooting",
+        "intro": "An import failure must be corrected before labels are downloaded. The previous batch is cleared when a new import starts.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Missing Brick Owl report",
+            "body": "Provide both Orders (Order Id, Total Lots, Total Quantity and Iso Order Time) and Order Items (Order Id, Ordered Quantity, Personal Note, Name). Make sure both files are for the same orders."
+          },
+          {
+            "n": 2,
+            "title": "BrickLink format error",
+            "body": "The report requires Order ID, Order Date, Buyer, Total Lots, Total Items, Item Description, My Remarks, Qty, Item Number, Item Type and Inv ID. Retain the original order header and item rows."
+          },
+          {
+            "n": 3,
+            "title": "Duplicate/unrecognized files",
+            "body": "Remove duplicate report types or unsupported CSVs from the ZIP. A recognized eBay report is ignored for labels. ZIPs with no recognized BL/BO orders, CRC errors or invalid CSV quoting must be corrected."
+          },
+          {
+            "n": 4,
+            "title": "Invalid totals, refunds or missing bins",
+            "body": "Check affected orders on the actual marketplace. Missing bin notes/remarks, invalid counts, refunded items and mismatching totals stop validation. Resolve upstream; never invent bin IDs or quantities."
+          },
+          {
+            "n": 5,
+            "title": "Timestamp or date error",
+            "body": "Re-export rather than guessing timestamps. Brick Owl requires valid ISO order time; BrickLink requires a valid month/day/year date. Keep source formatting intact."
+          },
+          {
+            "n": 6,
+            "title": "No download or wrong print size",
+            "body": "Confirm the preview is populated and Download PDF enabled; check Chrome Downloads. If print size differs, select the correct 3 × 2 stock and 100% scaling. If still unresolved, stop and contact the administrator."
+          }
+        ],
+        "expected": "The corrected complete batch imports and reconciles without errors.",
+        "screens": [
+          {
+            "file": "screens/orders-error.webp",
+            "caption": "A real validation error when the matching Brick Owl item report is absent.",
+            "numbers": [
+              1,
+              6
+            ]
+          }
+        ]
+      }
+    ],
+    "prereq": "Installed Management v1.0.69, matching Order Picker v0.9.8 batch, 3 × 2 inch thermal stock and printer."
+  },
+  {
+    "slug": "bin-label-tool",
+    "title": "Bin Label Tool",
+    "desc": "Generate borderless storage-location labels with Code 128 barcodes.",
+    "count": 4,
+    "chapters": [
+      {
+        "title": "Choose the label layout",
+        "intro": "A bin ID is the exact storage-location identifier used in the store’s inventory records, not a product part number or order ID.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Open Management",
+            "body": "Open the installed desktop Chrome extension, verify v1.0.69 and select Bin Label Tool. No marketplace connection is needed."
+          },
+          {
+            "n": 2,
+            "title": "Choose Standard · 3 × 2",
+            "body": "Use Standard for a full-size bin label: ID above the barcode, one bin per 3 × 2 inch page."
+          },
+          {
+            "n": 3,
+            "title": "Choose Split · two 3 × 1",
+            "body": "Use Split for smaller bins. Each page contains two horizontal 3 × 1 inch labels, ID on the left third and barcode to the right. Cut horizontally at the midpoint after printing."
+          },
+          {
+            "n": 4,
+            "title": "Enter exact bin IDs",
+            "body": "In Bin IDs (one per line), type or paste one location per line. Leading zeros are preserved. Outer whitespace is trimmed and blank lines ignored. Use printable ASCII characters."
+          },
+          {
+            "n": 5,
+            "title": "Review automatic preview",
+            "body": "The preview regenerates as you type or switch layout. Compare IDs with the actual bin naming system. Repeated IDs print repeated labels (warning); remove accidental repeats."
+          },
+          {
+            "n": 6,
+            "title": "Clear the list if needed",
+            "body": "Click Clear to empty the IDs and preview. The range entry boxes may still contain earlier values; inspect them before generating more labels."
+          }
+        ],
+        "expected": "The layout, exact ID list and preview agree with the approved bin records.",
+        "screens": [
+          {
+            "file": "screens/bin-standard.webp",
+            "caption": "Standard layout with fictional bin IDs. The original module generated these barcodes locally.",
+            "numbers": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "file": "screens/bin-split.webp",
+            "caption": "Split layout: two smaller labels per sheet, with an empty half on the odd last page.",
+            "numbers": [
+              3,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Generate sequential ranges",
+        "intro": "Generate a range appends a set of IDs to the current list. It does not replace it or change stock records.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Enter Prefix",
+            "body": "Type the exact common prefix, if any, such as ML. The tool trims surrounding whitespace; leave blank for numeric-only IDs."
+          },
+          {
+            "n": 2,
+            "title": "Enter First and Last",
+            "body": "Use increasing whole-number strings, for example First 001 and Last 005. The first number’s length controls zero padding. Do not include the prefix in First or Last."
+          },
+          {
+            "n": 3,
+            "title": "Add range to list",
+            "body": "Click Add range to list. The example produces ML001, ML002, ML003, ML004 and ML005. Check the confirmation count and resulting list."
+          },
+          {
+            "n": 4,
+            "title": "Combine manual and generated IDs",
+            "body": "Append more ranges or edit the list directly. Check duplicates, unintended gaps and exact case. A maximum of 1,000 IDs is allowed per batch."
+          },
+          {
+            "n": 5,
+            "title": "Confirm preview and count",
+            "body": "The summary lists bin-label count and PDF page count. Standard uses one page per ID; Split uses two IDs per page, leaving the bottom half blank if an odd count."
+          },
+          {
+            "n": 6,
+            "title": "Check long IDs",
+            "body": "A long ID can fail legibility or barcode sizing checks. Shorten only with an approved inventory naming decision; otherwise switch to Standard if Split is too narrow. Do not truncate existing bin IDs just to make them fit."
+          }
+        ],
+        "expected": "The generated range contains the correct number of IDs and preserves leading zeros.",
+        "screens": [
+          {
+            "file": "screens/bin-range.webp",
+            "caption": "The real Add range action generated ML001–ML005 in this training session.",
+            "numbers": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Download, print & apply",
+        "intro": "Both layouts use 3 × 2 inch PDF pages with no border or cut lines. Barcode data encodes the exact bin ID.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "Review output",
+            "body": "Check ID count, selected layout, and visible previews. Only the first 60 pages may be previewed for large batches; the PDF includes all pages."
+          },
+          {
+            "n": 2,
+            "title": "Download PDF",
+            "body": "Click Download PDF. Locate RC-BRICK-SHOP-Bin-Labels-full.pdf or RC-BRICK-SHOP-Bin-Labels-half.pdf in Downloads. Save a named copy with the approved bin list."
+          },
+          {
+            "n": 3,
+            "title": "Set printer media",
+            "body": "Open the PDF, choose the 3 × 2 thermal printer, set stock to 3 × 2 inches, Actual Size / 100%, and check orientation. Disable fit-to-page or automatic scaling."
+          },
+          {
+            "n": 4,
+            "title": "Print and scan one sample",
+            "body": "Check text and barcode are sharp, not clipped or stretched. Scan the barcode and confirm the exact ID including any leading zeros against the inventory record."
+          },
+          {
+            "n": 5,
+            "title": "Cut split labels",
+            "body": "If Split was selected, cut each printed label horizontally at its 1-inch midpoint. There is no printed cut line. Do not cut the barcode or leave fragments from an odd final blank half."
+          },
+          {
+            "n": 6,
+            "title": "Apply and verify",
+            "body": "Place the correct label on each corresponding bin; remove obsolete labels if authorized. Scan each new label or a controlled sample and reconcile the exact ID. Reprint from the original PDF if a label is damaged."
+          }
+        ],
+        "expected": "Labels are printed at 100%, scanned and applied to the correct locations.",
+        "screens": [
+          {
+            "file": "screens/bin-download.webp",
+            "caption": "Check the preview count and download the generated label file; this does not print by itself.",
+            "numbers": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Troubleshooting & quality checks",
+        "intro": "This module generates Code 128 barcodes locally. It does not create, rename or relocate inventory bins in any marketplace.",
+        "steps": [
+          {
+            "n": 1,
+            "title": "No preview or disabled download",
+            "body": "Enter at least one nonblank bin ID and select a layout. Read the validation status. Correct the specific reported problem before downloading."
+          },
+          {
+            "n": 2,
+            "title": "Invalid ID or range",
+            "body": "Use printable ASCII IDs and a valid increasing numeric range. First/Last must be safe whole numbers. Split a batch exceeding 1,000 IDs into smaller groups."
+          },
+          {
+            "n": 3,
+            "title": "Barcode too long",
+            "body": "If a barcode is not reliably sized in the chosen layout, switch to Standard and check again. Do not change an inventory ID without approval. Scan test output before applying it."
+          },
+          {
+            "n": 4,
+            "title": "Wrong number of labels",
+            "body": "Check duplicates, blank lines, the layout and odd-count warning. A split page is not two full 3 × 2 labels; it is two 3 × 1 labels on one sheet."
+          },
+          {
+            "n": 5,
+            "title": "Printer or scanner problem",
+            "body": "Check the correct paper size and 100% scale. Clean/align the printer as appropriate, inspect barcodes and test a known-good label. If a scanned value differs, do not apply the label."
+          },
+          {
+            "n": 6,
+            "title": "Keep the reference",
+            "body": "Retain approved bin IDs and PDFs in the controlled location. If a new physical label is needed, generate the exact existing ID rather than creating an unapproved new location."
+          }
+        ],
+        "expected": "The validation status is clear and a test scan returns the exact approved ID.",
+        "screens": [
+          {
+            "file": "screens/bin-duplicate.webp",
+            "caption": "Duplicate IDs warning shown by the original tool. Repeated IDs would print repeated labels.",
+            "numbers": [
+              1,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "prereq": "Installed Management v1.0.69, approved bin IDs, 3 × 2 inch thermal stock, printer and barcode scanner."
+  }
+];
