@@ -1,52 +1,14 @@
-# RC BRICK SHOP Operations Manual — Visual Edition 2
+# RC BRICK SHOP Operations Manual — Visual Edition 4
 
-Management baseline: **v1.0.69**. Read-only static reference PWA, revised November 29, 2026. This release replaces the previous page-image document reader with web-native sections, annotated tool screenshots, search, local bookmarks, saved reading position and local section checklists. No guide documents or guide page images are needed. The tool instructions still name the actual generated label files and controls used in the desktop extension.
+Management v1.0.71 · Shipping Center v1.0.14 · November 30, 2026
 
-## Upgrade the existing GitHub Pages repository
+Five native web guides. All 33 sections, 203 step IDs, guide routes and existing bookmark/checklist/reading-position storage keys retained. The Shipping Center toolbar and recovery screenshots now show the real integrated Management layout, cropped above all order records. The annotated fictional training detail images retain the unchanged shipping controls, with the obsolete standalone header cropped off.
 
-Keep the repository and its Pages settings. The site is `https://rcmadiax.github.io/rc-brick-shop-operations/`.
+## Publish directly from Edition 2 or Edition 3
 
-1. Extract this archive. The application files are directly at the extracted root (`index.html`, `sw.js`, `manifest.webmanifest`, `visual-*.js/css`, `icons/`, `screens/`, `.nojekyll`, `README.md`). Do not upload the ZIP or nest the root inside a new folder in the repository.
-2. On the repository's main branch, remove the old `guides/` and `pages/` directories, `guides.json`, `app.js` and `styles.css`. They are obsolete. Retain any unrelated files you personally added. Upload the extracted contents, replacing `index.html`, `sw.js`, `manifest.webmanifest`, icons and README. Ensure `.nojekyll` remains in the root (hidden in Finder). The new versioned asset names prevent the old cache from accidentally mixing reader code and content.
-3. Commit the changes to `main`; Pages should redeploy using its existing root settings. Check the Actions tab for a successful Pages deployment. Open the same website in Safari while online; confirm the menu shows **Visual edition 2**. Close and reopen an installed home-screen app after the new service worker activates. If the old reader still opens, reload Safari, and, if needed, remove and reinstall the home-screen app after deployment. Do not clear website data unless you accept losing local progress/bookmarks.
-4. On each device, confirm the four guides open, screenshots enlarge, a keyword search works, a bookmarked section opens and checkmarks persist. Once the app reports **Offline library prepared**, turn off Wi-Fi and cellular, reopen the app, and open a previously unvisited section with a screenshot. Re-enable connectivity afterward. Browser storage can be evicted by the OS; re-open online to restore the cache if necessary.
+1. Extract this ZIP and upload its root contents to the existing `main` branch of https://github.com/rcmadiax/rc-brick-shop-operations. Preserve `icons/` and `screens/`; replace matching files, including `index.html`, `sw.js` and the two updated shipping dashboard images. Ensure `.nojekyll` is present.
+2. Include the three `visual-*-r4` files. After they are present, remove obsolete `visual-app-r2.js`, `visual-guides-r2.js`, `visual-styles-r2.css` (or the equivalent `-r3` files if previously uploaded). A single commit is ideal. Do not remove the new R4 assets.
+3. After Pages deployment succeeds, open https://rcmadiax.github.io/rc-brick-shop-operations/ online in Safari and reopen the home-screen app. If the old edition appears initially, close/reopen after the updated service worker activates. Verify **Management v1.0.71 · Visual edition 4**.
+4. Check the five guides, open the Shipping Center daily checklist and recovery section, enlarge a screenshot, and verify existing bookmarks/checkmarks remain. Test offline after “Offline library prepared” appears. Do not clear website data unless willing to lose locally saved preferences. Offline storage can be evicted by the OS.
 
-### Optional macOS Terminal update (if Git is installed and you have repository write access)
-
-Open Terminal. Type `cd `, drag the extracted application folder into the Terminal, and press Return. Confirm `ls` shows `index.html`. Then run the following lines. They create a fresh local clone in a temporary directory and remove only the named obsolete manual assets from that clone. Inspect the status before committing; this does not modify the Management extension or a shipping Worker.
-
-```bash
-SOURCE="$PWD"
-WORK="$(mktemp -d)"
-git clone https://github.com/rcmadiax/rc-brick-shop-operations.git "$WORK/ops"
-cd "$WORK/ops"
-git checkout main
-git pull --ff-only origin main
-git rm -r --ignore-unmatch guides pages guides.json app.js styles.css
-cp -R "$SOURCE"/. .
-git add -A
-git status --short
-```
-
-If the status shows only the intended manual changes, run:
-
-```bash
-git commit -m "Replace Operations Manual with visual edition 2"
-git push origin main
-```
-
-If authentication or another command fails, stop and resolve the error rather than forcing a push.
-
-## Using the handbook
-
-The phone menu uses one column, and landscape tablet menu uses two. Choose a tool; start at Overview & contents or continue the saved section. Pick sections in the top selector or landscape sidebar. Tap a screenshot, then + to enlarge or Fit to reset. Numbered callouts correspond to the instruction numbers. Search covers the guide headings and instruction text. Save bookmarks with the star. Checkmarks are local reminders, not a record of completed marketplace operations. Reset a section if beginning a new batch.
-
-## Screenshot provenance and safety
-
-Screens are from the recovered Management v1.0.69 HTML, styles and code, rendered in an isolated browser. Sample order and bin labels were generated by the original local tools from invented training IDs; the listing editor uses the original BSX parser and renderer with fictional rows in a training harness because browser storage is unavailable in the capture environment. Empty scorecards and original-listing confirmation controls are exposed for orientation only and do not indicate verified production results. No real credentials, customer records or store data were used; no API calls were made. Real synced dashboards, print dialogs, assigned photographs, and live eBay responses are not captured yet. The written procedures explain those steps. Never execute a financial or irreversible action solely because a screenshot shows its control.
-
-Public GitHub Pages is not access-controlled: review procedures before publishing. No source extension or marketplace keys belong in this repository. Shipping Center is not part of Management v1.0.69 and remains outside this release until its live acceptance and integration are complete.
-
-## Maintenance
-
-Keep the Management version and handbook revision visible. Add or revise sections and screenshot assets in the versioned guide data, update the service-worker asset list and cache revision, and change the JS/CSS asset filenames with each major revision. Use fictional training inputs or fully redacted screenshots. Do not publish customer names, addresses, tracking numbers, private keys, or confidential financial data. Test menu, navigation, search, bookmarks, zoom, and offline behavior before release.
+Reference-only application: do not upload extension code, Worker credentials, labels, order files or customer records to GitHub Pages. Review business procedures before public publishing. Physical Apple-device and live deployed service-worker testing are still required.
