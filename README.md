@@ -1,14 +1,11 @@
-# RC BRICK SHOP Operations Manual — Visual Edition 4
+# RC BRICK SHOP Operations Manual — Visual Edition 8
 
-Management v1.0.71 · Shipping Center v1.0.14 · November 30, 2026
+Management v1.0.75 · Shipping Center v1.0.14 · December 3, 2026
 
-Five native web guides. All 33 sections, 203 step IDs, guide routes and existing bookmark/checklist/reading-position storage keys retained. The Shipping Center toolbar and recovery screenshots now show the real integrated Management layout, cropped above all order records. The annotated fictional training detail images retain the unchanged shipping controls, with the obsolete standalone header cropped off.
+Five native guides, same section IDs and local preferences. Updated Shipping Center bulk-purchase instructions, recovery and annotated purchase screenshot; prior multi-bin recycling guidance retained. All other guides retained. Previous screenshots of unchanged controls may display older versions. No PDF manuals.
 
-## Publish directly from Edition 2 or Edition 3
-
-1. Extract this ZIP and upload its root contents to the existing `main` branch of https://github.com/rcmadiax/rc-brick-shop-operations. Preserve `icons/` and `screens/`; replace matching files, including `index.html`, `sw.js` and the two updated shipping dashboard images. Ensure `.nojekyll` is present.
-2. Include the three `visual-*-r4` files. After they are present, remove obsolete `visual-app-r2.js`, `visual-guides-r2.js`, `visual-styles-r2.css` (or the equivalent `-r3` files if previously uploaded). A single commit is ideal. Do not remove the new R4 assets.
-3. After Pages deployment succeeds, open https://rcmadiax.github.io/rc-brick-shop-operations/ online in Safari and reopen the home-screen app. If the old edition appears initially, close/reopen after the updated service worker activates. Verify **Management v1.0.71 · Visual edition 4**.
-4. Check the five guides, open the Shipping Center daily checklist and recovery section, enlarge a screenshot, and verify existing bookmarks/checkmarks remain. Test offline after “Offline library prepared” appears. Do not clear website data unless willing to lose locally saved preferences. Offline storage can be evicted by the OS.
-
-Reference-only application: do not upload extension code, Worker credentials, labels, order files or customer records to GitHub Pages. Review business procedures before public publishing. Physical Apple-device and live deployed service-worker testing are still required.
+## Publish
+1. Extract the ZIP and upload its root contents to the existing GitHub repository main branch: https://github.com/rcmadiax/rc-brick-shop-operations. Include .nojekyll, screens and icons. Replace index.html, sw.js and all matching assets.
+2. Commit the new visual-app-r8.js, visual-guides-r8.js and visual-styles-r8.css. Remove the old visual-*-r7 files (or older equivalents) only after the new files are present.
+3. When Pages deploys, open https://rcmadiax.github.io/rc-brick-shop-operations/ online in Safari and reopen the home-screen app. Verify Management v1.0.75 · Visual edition 8. Test offline after cache setup. Do not clear website data unless willing to lose local preferences.
+4. Open BL/BO Shipping Center > Purchase selected LIVE labels. Review bulk selection, total cost, one authorization and stop-on-failure recovery. No credentials or real customer records are included in this package. Physical-device testing and deployed service-worker testing pending.
